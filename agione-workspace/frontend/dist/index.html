@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self' ws://127.0.0.1:* ws://localhost:* ws://[::1]:* wss://127.0.0.1:* wss://localhost:* wss://[::1]:*; base-uri 'none'; form-action 'none'">
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script><title>AGIOne · 模型与额度</title>
+</head><body><main>
+<header><p class="eyebrow">WORKSWARM / AGIONE</p><h1>AGIOne 模型与额度</h1><p class="intro">应用只在你主动操作时访问当前站点。不发起模型推理。</p><p id="link-status" role="status" class="local">正在连接本机应用…</p></header>
+<noscript>请在 WorkSwarm 个人桌面版左栏打开 AGIOne。</noscript>
+<div id="panels" hidden>
+<section aria-labelledby="site-title" class="card">
+  <h2 id="site-title">AGIOne 站点</h2><p><code id="current-site"></code></p>
+  <details id="site-config"><summary>切换站点</summary><form id="site-form" autocomplete="off">
+    <label for="site-input">HTTPS 站点地址</label><input id="site-input" type="url" maxlength="512" required placeholder="https://agione.pro">
+    <p class="help">只填写你信任的 AGIOne 站点。切换只保存在本机；不同站点的凭据不共用。下一次主动查询才会连接目标站点。</p>
+    <div class="actions"><button type="submit">切换到此站点</button><button id="site-official" type="button">返回官方站点</button></div>
+  </form></details><p id="site-message" class="notice" role="status" hidden></p>
+</section>
+<section aria-labelledby="models-title" class="card">
+  <div class="section-head"><div><h2 id="models-title">可用模型</h2><p>密钥决定能看到哪些模型。列表不代表模型已通过推理验证。</p></div><span id="model-state" class="badge">未配置</span></div>
+  <details id="model-config"><summary>配置模型调用密钥</summary><form id="model-form" autocomplete="off">
+    <label for="model-key">模型调用密钥 <span>Model API Key</span></label><input id="model-key" type="password" required maxlength="512" autocomplete="off" spellcheck="false" autocapitalize="none">
+    <p class="help">请从当前站点的「模型调用密钥」复制；不能只凭 ak- 前缀区分两类密钥。验证成功后保存密钥并显示可用模型。</p><button type="submit" class="primary">验证并保存模型密钥</button>
+  </form></details>
+  <p id="model-message" class="notice" role="status" hidden></p>
+  <div class="actions"><button type="button" class="primary" id="model-refresh" disabled>刷新模型</button><button type="button" id="model-remove" hidden>移除本机密钥</button></div><p id="model-time" class="time"></p>
+  <div id="model-results" hidden><div class="filter"><label for="model-filter">筛选名称或标识</label><input id="model-filter" type="search" maxlength="120" autocomplete="off"><p id="model-count" aria-live="polite"></p></div>
+    <div class="actions"><span id="protocol-count" aria-live="polite">已选 0 / 16</span><button type="button" id="protocol-public" disabled>查公开协议</button><button type="button" id="protocol-signed" disabled>用系统密钥查协议</button><button type="button" id="protocol-clear" disabled>清空选择</button></div>
+    <p class="help">先勾选模型。公开查询不发送系统密钥；签名查询只在你点击后使用本机保存的当前站点密钥。协议结果不是推理测试，也不会添加模型。</p>
+    <p id="protocol-message" class="notice" role="status" hidden></p>
+    <div class="table-scroll"><table><thead><tr><th scope="col">选择</th><th scope="col">模型</th><th scope="col">文本输入与输出</th><th scope="col">工具调用声明</th><th scope="col">发布协议</th></tr></thead><tbody id="model-rows"></tbody></table></div>
+    <div class="pager"><button type="button" id="prev-page">上一页</button><span id="page-number"></span><button type="button" id="next-page">下一页</button></div>
+  </div>
+</section>
+<section aria-labelledby="key-usage-title" class="card">
+  <h2 id="key-usage-title">模型密钥额度</h2><p class="help">配置上方的模型密钥后即可查询。这里不显示会话用量或平台账单。</p>
+  <div class="actions"><button id="key-usage-refresh" type="button" class="primary" disabled>查询模型密钥额度</button></div>
+  <p id="key-usage-message" class="notice" role="status" hidden></p><p id="key-usage-time" class="time"></p>
+  <div id="key-usage-results" hidden><div class="quota-window" data-known="true"><span class="quota-window-label">当前有效剩余</span><p id="key-usage-effective"></p><span id="key-usage-state"></span></div><div id="key-usage-layers" class="layer-grid"></div><p id="key-usage-balance" class="help" hidden></p></div>
+</section>
+<details class="card advanced-options" id="advanced-options">
+  <summary><strong>高级选项</strong><span>个人消费额度</span></summary>
+  <section aria-labelledby="credits-title" class="advanced-content">
+  <div class="section-head"><div><h2 id="credits-title">个人消费额度</h2><p>显示系统密钥所属成员的额度，不是租户账户余额。</p></div><span id="system-state" class="badge">未配置</span></div>
+  <div id="quota-period-banner" class="quota-window" hidden><span class="quota-window-label" id="quota-period-label">额度周期</span><p id="quota-period"></p><div id="quota-period-start" class="schedule-start" hidden></div></div>
+  <div class="actions"><button type="button" class="primary" id="system-refresh" disabled>刷新额度</button><button type="button" id="system-remove" hidden>移除本机密钥</button></div>
+  <details id="system-config"><summary>配置系统访问密钥（AK/SK）</summary><form id="system-form" autocomplete="off">
+    <div class="key-grid"><div><label for="system-ak">访问密钥 AK</label><input id="system-ak" type="password" required maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none"></div><div><label for="system-sk">签名密钥 SK</label><input id="system-sk" type="password" required maxlength="128" autocomplete="off" spellcheck="false" autocapitalize="none"></div></div>
+    <p class="help">复制当前站点「系统访问密钥」中的同一组 AK 和 SK。SK 只在本机签名；验证失败不覆盖原设置。</p><button type="submit" class="primary">验证并保存系统密钥</button>
+  </form></details>
+  <p id="system-message" class="notice" role="status" hidden></p><p id="system-time" class="time"></p>
+  <div id="credits-results" hidden><dl class="quota-values"><div><dt>额度上限</dt><dd id="quota-limit">—</dd></div><div><dt>已用</dt><dd id="quota-used">—</dd></div><div><dt>剩余</dt><dd id="quota-remaining">—</dd></div></dl></div>
+  </section>
+</details>
+<footer>密钥仅保存在当前 Windows 用户的加密文件中。本应用不会添加 WorkSwarm 模型、发起推理或查询平台账单。</footer>
+</div>
+<dialog id="remove-dialog" aria-labelledby="remove-title"><h2 id="remove-title">移除本机密钥？</h2><p id="remove-description"></p><div class="actions"><button id="remove-cancel" type="button" autofocus>取消</button><button id="remove-confirm" type="button" class="danger">确认移除</button></div></dialog>
+</main></body></html>

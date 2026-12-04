@@ -1,0 +1,6 @@
+id: agione-workspace
+name: AGIOne
+version: 1.1.2
+package_type: application
+description: 在 WorkSwarm 中按站点查询 AGIOne 模型、发布协议及额度。
+permissions: []

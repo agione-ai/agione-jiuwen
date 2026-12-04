@@ -1,0 +1,17 @@
+/dist/
+__pycache__/
+*.py[cod]
+*.zip
+*.tar
+*.tgz
+*.log
+*.dpapi
+*.pem
+*.key
+*.sqlite*
+.env
+.env.*
+.venv/
+.npmrc
+credentials.*
+selected-site.*
