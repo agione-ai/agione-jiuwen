@@ -1,17 +1,19 @@
-# AGIOne for WorkSwarm（九问）
+# AGIOne for WorkSwarm
 
-在 WorkSwarm 左栏查询 AGIOne 的可用模型、模型调用密钥额度和个人消费额度。适用于 **WorkSwarm 0.2.9 Windows 个人桌面版**。
+Use the AGIOne sidebar app to view available models, model API key quotas, and personal spending quotas in **WorkSwarm 0.2.9 for Windows (personal desktop edition)**.
 
-## 安装
+## Install
 
-从 [AtomGit 发行版](https://atomgit.com/agione-ai/agione-jiuwen/releases)下载 ZIP 安装包，按[安装与使用说明](agione-workspace/README.md)解压到应用插件目录。**不要通过扩展市场上传此包。** 每位使用者使用自己的 AGIOne 密钥。
+1. Download the ZIP from [AtomGit Releases](https://atomgit.com/agione-ai/agione-jiuwen/releases). Do not upload it through the Extensions marketplace.
+2. Quit WorkSwarm from the Windows system tray. If upgrading, back up the old `agione-workspace` folder outside the app scan directory.
+3. Extract the ZIP and copy the entire `agione-workspace` folder into `%USERPROFILE%\.jiuwenswarm\application_plugins`, or into the corresponding folder under your custom WorkSwarm data directory. The default installation path is `%USERPROFILE%\.jiuwenswarm\application_plugins\agione-workspace\extension.yaml`. Do not add an extra folder level.
+4. Restart WorkSwarm and select **AGIOne** in the sidebar. If an application extension allowlist is enabled, it must include `AGIOne`.
 
-首次使用，在「可用模型」验证并保存模型调用密钥；目录直接显示，下方可按需查询模型密钥额度。在默认折叠的「高级选项」可配置系统访问密钥和签名密钥，查询个人消费额度。
+## Use the app
 
-## 能力范围
+- In **Available Models**, verify and save your own model API key. The catalog appears after verification. You can also check the published API protocols for selected models.
+- Below the catalog, use **Model Key Quota** to see the effective amount remaining, the quota limits, and the next reset. This is not usage for the current chat or a bill.
+- Under **Advanced Options**, configure a matching system access key and signing key to view your personal spending quota. This is separate from the model key quota.
+- Each site uses its own credentials. The app encrypts verified credentials for the current Windows user. Credentials are not included in the download. The app does not refresh automatically, run model inference, add models to WorkSwarm, or select a default model.
 
-- 查询当前站点授权可见的目录及选定模型的发布协议；切换站点不会共享密钥。
-- 查询模型密钥的有效剩余额度、额度层和重置时间；个人消费额度另行查询。它们不是当前会话的用量或平台账单。
-- 不自动查询、发起模型推理、添加原生模型或切换默认模型。密钥经验证后加密保存到当前 Windows 用户目录，不随安装包分发。
-
-维护者可按[打包说明](打包说明.md)从源码生成安装包。此仓库只维护 WorkSwarm 版，不是 DeepSeek Harness 插件仓库。
+See the [packaging guide](打包说明.md) to build from source. This repository is for WorkSwarm; it does not contain the DeepSeek Harness plugin.

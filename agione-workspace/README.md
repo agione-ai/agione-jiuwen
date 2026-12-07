@@ -1,26 +1,26 @@
-# AGIOne Workspace App 1.1.2
+# AGIOne 工作区应用 1.1.2
 
-On first use, open **Available Models**, verify and save your model API key, and view the model catalog. **Model Key Quota** is below the catalog. **Personal Spending Quota** is under **Advanced Options**, which is collapsed by default. Upgrading does not require entering your credentials or selecting your site again.
+首次使用先在「可用模型」配置模型调用密钥，验证并保存后显示目录；下方再查「模型密钥额度」。「个人消费额度」收在默认折叠的「高级选项」。升级无需重填密钥或重选站点。
 
-This app is for the Windows personal desktop edition of WorkSwarm 0.2.9. It is a V1 sidebar app, not a package to upload to the Extensions marketplace. Installing it does not require a separate Python installation, changes to WorkSwarm's program directory, or activation in a chat.
+适用 Windows 个人桌面 WorkSwarm 0.2.9。此包是左栏 V1 应用目录，不是连接器市场上传包；不用另装 Python，不修改宿主程序目录，不需要在聊天里启用。
 
-## Install or upgrade
+## 替换安装
 
-1. Download the ZIP from [AtomGit Releases](https://atomgit.com/agione-ai/agione-jiuwen/releases). Quit WorkSwarm from the Windows system tray rather than minimizing it.
-2. Open `%USERPROFILE%\.jiuwenswarm\application_plugins`, or use the corresponding folder under your custom data directory. Move any existing `agione-workspace` folder outside the scan directory as a backup. Do not leave two versions in the scan directory, even under different names.
-3. Unzip the archive and copy the entire `agione-workspace` folder into the scan directory. Check that `extension.yaml` is directly at `%USERPROFILE%\.jiuwenswarm\application_plugins\agione-workspace\extension.yaml`, without an extra folder level.
-4. Restart the personal desktop edition of WorkSwarm and open **AGIOne** from the sidebar. If an application extension allowlist is configured, it must include `AGIOne`. Previously saved encrypted credentials for the official site are reused. Confirm the selected site before using them.
+1. 从 Windows 托盘退出 WorkSwarm，不要只最小化。
+2. 打开 `%USERPROFILE%\.jiuwenswarm\application_plugins`（如自定义数据根，使用实际位置）。把旧 `agione-workspace` 文件夹移到扫描目录外备份，不要原地改名或把两个版本都留下。
+3. 解压 ZIP，将其中完整的 `agione-workspace` 文件夹复制到扫描目录。确认安装路径是 `%USERPROFILE%\.jiuwenswarm\application_plugins\agione-workspace\extension.yaml`，不得多套一层。
+4. 重开 WorkSwarm 个人桌面版，从左栏打开 **AGIOne**。若有显式应用扩展白名单，需允许 `AGIOne`。官方站点原有加密凭据沿用，不用重填；先确认站点再操作。
 
-## Use the app
+## 操作
 
-- **Site:** The default is `https://agione.pro`. You can switch to a trusted AGIOne deployment with a valid HTTPS certificate. Enter the site URL or its standard model API base URL, without user information, a query string, a fragment, or an unrelated path. Switching sites makes no network request and does not reuse credentials or show results from the previous site. Verify and save each type of credential separately for the current site.
-- **Available Models:** Copy a model API key from the current site and select **Verify and Save Model Key**. Once it succeeds, the catalog appears. If a key is already saved, select **Refresh Models**. Display names appear only when returned by the catalog; aliases are not treated as model IDs. Select up to 16 entries to check published API protocols. Use **Check Protocols with System Credentials** only when a signed lookup is needed. The app first checks that the exact model IDs are still visible to the saved model key. It distinguishes verified results from unknown protocols and unsupported first-choice protocols. A lookup does not run inference, add a model, or change the default model.
-- **Model Key Quota:** Select **Check Model Key Quota** below the catalog to reuse the saved model key. The result shows whether the key is personal or project-based, the effective amount remaining, the limiting quota, and each quota's details and next reset. The tenant balance appears only when the platform returns it separately. A failed request does not replace or clear the last result. This is not chat usage or a bill.
-- **Advanced Options → Personal Spending Quota:** Use the access key (AK) and signing key (SK) from the same system credential pair. This is a member quota, distinct from a model key quota or a tenant balance. The quota period is shown separately, and amounts in `credits` use digit grouping. Model API keys and system access keys can both start with `ak-`; do not interchange them. The signing key stays on this computer and is used only to sign requests. Credentials are encrypted and saved only after successful verification; failure does not overwrite saved credentials.
-- **Privacy:** Opening the page or switching sites does not contact the network. There is no automatic refresh. Requests go only to the selected site and do not follow redirects. Encrypted credentials belong to the current Windows user; credentials for other sites are not automatically read or sent. The V1 app is not sandboxed and is not intended for shared or remote WorkSwarm hosts. Never share keys in chats, screenshots, or logs.
+- **站点**：默认 `https://agione.pro`；可切换到你信任且使用有效 HTTPS 证书的 AGIOne 部署。接受站点地址或其标准模型接口基址，不接受账户信息、查询串、锚点或其他路径。切换不访问网络、不复用其他站点的密钥、不显示上一站点的数据。然后在当前站点分别验证并保存两类凭据。
+- **可用模型**：从当前站点复制模型调用密钥，点击「验证并保存模型密钥」，成功后显示目录。已配置时点「刷新模型」。目录返回模型名称才显示，不把别名当真实模型标识。勾选至多 16 个后查公开发布协议；确需签名时再点「用系统密钥查协议」。先以当前模型调用密钥核对仍可见且精确匹配的模型；未知、首选协议不支持和已核实分开显示。查询不会推理、添加模型或改默认模型。
+- **模型密钥额度**：点目录下方的「查询模型密钥额度」，沿用同一把已保存的模型密钥。显示个人或项目密钥、有效剩余、限制层、每层额度与下次重置。租户余额仅在独立字段返回时展示；读取失败不替代或清空额度。这不是会话消耗或账单。
+- **高级选项 → 个人消费额度**：继续使用同一组系统访问密钥（AK）和签名密钥（SK）。它是成员额度，和模型密钥额度、租户余额不同。保留额度周期的单独展示和 `credits` 千位分组。两类访问密钥可能均以 `ak-` 开头；不要混用。SK 只用于本机签名，不会发给平台。校验成功才加密保存；失败不覆盖旧密钥。
+- **隐私**：页面打开、切换站点均不查询外网；没有自动刷新。查询只访问所选站点，不跟随重定向。加密凭据按当前 Windows 用户保存，未用到的站点不自动读取或发送。此 V1 应用不是隔离沙箱，不面向共享或远程宿主。不要在聊天、截图或日志发密钥。
 
-## Roll back or remove
+## 回退或移除
 
-To roll back, quit from the system tray, move the 1.1.2 folder out of the scan directory, restore your 1.1.1 backup, and restart. Version 1.1.1 can reuse the selected site and its credentials. To remove a site's locally stored credentials, switch to that site and confirm **Remove Local Credentials** in each configured section before removing the app folder. Removing the folder does not delete saved credentials, and deleting local credentials does not revoke keys on the server.
+回退时从托盘退出，移出 1.1.2 文件夹，把备份的 1.1.1 放回扫描目录，再重启。1.1.1 仍可沿用已选站点和相应凭据。在本机删除某站点凭据，请先切到该站点，分别点「移除本机密钥」并确认，再移出应用目录；卸载目录不等于删除凭据。删除本机凭据不会撤销服务器上的密钥。
 
-If the sidebar entry is missing, confirm that you are using the personal desktop edition, WorkSwarm was fully quit, and the scan directory is correct. If the sidebar entry opens but the app shows a connection problem, launch it from the WorkSwarm sidebar rather than opening the HTML page directly. If a quota or protocol lookup is unavailable, that deployment or credential does not support that lookup; the existing catalog and personal spending quota features are unaffected.
+如果看不到左栏：检查是否为个人桌面版、托盘是否已彻底退出、扫描目录是否正确。如果左栏打开但页面未连接，请从 WorkSwarm 左栏进入，不要双击独立 HTML。如果额度或协议接口提示未开放，只说明当前部署或凭据不支持相应查询，不影响保留既有目录和个人额度功能。
