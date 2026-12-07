@@ -16,4 +16,4 @@ Use the AGIOne sidebar app to view available models, model API key quotas, and p
 - Under **Advanced Options**, configure a matching system access key and signing key to view your personal spending quota. This is separate from the model key quota.
 - Each site uses its own credentials. The app encrypts verified credentials for the current Windows user. Credentials are not included in the download. The app does not refresh automatically, run model inference, add models to WorkSwarm, or select a default model.
 
-See the [packaging guide](打包说明.md) to build from source. This repository is for WorkSwarm; it does not contain the DeepSeek Harness plugin.
+See the [packaging guide](PACKAGING.md) to build from source. This repository is for WorkSwarm; it does not contain the DeepSeek Harness plugin.
