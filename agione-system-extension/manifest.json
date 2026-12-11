@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "package_type": "extension",
+  "package": {"id": "agione.workswarm", "version": "1.2.3", "domain": "gateway"},
+  "display": {
+    "name": {"zh": "AGIOne 模型与额度", "en": "AGIOne Models and Quotas"},
+    "description": {"zh": "在 WorkSwarm 设置中查看 AGIOne 的可用模型、发布协议与额度。", "en": "View available models, published protocols, and AGIOne quotas in WorkSwarm Settings."}
+  },
+  "extensions": [{"id": "settings", "runtime": "backend", "module": "agione_v2/extension.py"}],
+  "ui": {"apiVersion": 1, "items": [
+    {"type": "web.slot.contribution", "slot": "application.settings", "id": "menu", "kind": "menu", "location": {}, "icon": "list", "title": {"zh": "AGIOne 模型与额度", "en": "AGIOne Models and Quotas"}},
+    {"type": "web.slot.contribution", "slot": "application.settings", "id": "queries", "kind": "section", "location": {"menu": "agione.workswarm::menu"}, "title": {"zh": "查询和配置", "en": "Queries and configuration"}},
+    {"type": "web.slot.contribution", "slot": "application.settings", "id": "workspace", "kind": "item", "scope": "application", "instanceKey": "workspace", "location": {"menu": "agione.workswarm::menu", "section": "agione.workswarm::queries"}, "renderer": {"kind": "webui-tree"}}
+  ]}
+}

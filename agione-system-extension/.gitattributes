@@ -1,0 +1,2 @@
+# Keep the verified package source byte-for-byte on checkout.
+/agione_v2/extension.py -text whitespace=cr-at-eol
